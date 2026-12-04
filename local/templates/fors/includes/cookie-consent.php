@@ -9,8 +9,8 @@
       </p>
     </div>
     <div class="cookie-consent__actions">
-      <button class="btn btn--secondary btn--medium" type="button" data-cookie-accept-all>Принять все</button>
-      <button class="btn btn--primary btn--medium" type="button" data-cookie-reject>Только необходимые</button>
+      <button class="btn btn--secondary btn--no-chevrons" type="button" data-cookie-accept-all>Принять все</button>
+      <button class="btn btn--outline" type="button" data-cookie-reject>Только необходимые</button>
       <button class="cookie-consent__settings-button" type="button" data-cookie-settings>Настроить</button>
     </div>
   </section>
