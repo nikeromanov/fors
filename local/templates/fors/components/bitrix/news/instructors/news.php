@@ -203,7 +203,7 @@ $APPLICATION->IncludeComponent(
 		<?foreach($settingsPageCur["PROPERTIES"]["BLOCK3_LIST"]["VALUE"] as $k=>$it){?>
 		  <li class="steps__item">
 			<p class="steps__number" aria-hidden="true"><?=str_pad(($k+1), 2, '0', STR_PAD_LEFT);?></p>
-			<h3 class="steps__title"><?=$it;?></h3>
+			<div class="steps__title"><?=$it;?></div>
 			<?if(!empty($settingsPageCur["PROPERTIES"]["BLOCK3_LIST"]["DESCRIPTION"][$k])){?><p class="steps__description"><?=$settingsPageCur["PROPERTIES"]["BLOCK3_LIST"]["DESCRIPTION"][$k];?></p><?}?>
 		  </li>
 		<?}?>

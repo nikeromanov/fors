@@ -206,6 +206,10 @@
   font-size: clamp(0.9375rem, 0.875rem + 0.2vw, 1.0625rem);
 }
 
+.instructors__consult > .steps__list .steps__title {
+  margin-block-end: 1em;
+}
+
 .instructors__consult-container {
   display: grid;
   grid-template-columns: 1fr;
