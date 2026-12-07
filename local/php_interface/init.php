@@ -147,6 +147,14 @@ function forsHandleInvalidUrl()
         LocalRedirect('/oplata-gosposhliny/', true, '301 Moved Permanently');
     }
 
+    if (preg_match('#^/online-traning-main(?:/index\.php|/)?$#D', $uriPath)) {
+        $queryString = (string)($_SERVER['QUERY_STRING'] ?? '');
+        $target = '/online-traning/' . ($queryString === '' ? '' : '?' . $queryString);
+        $response = \Bitrix\Main\Context::getCurrent()->getResponse();
+        $response->setStatus('301 Moved Permanently')->addHeader('Location', $target);
+        \Bitrix\Main\Application::getInstance()->end(0, $response);
+    }
+
     $pathForSlashNormalization = $uriPath !== '' ? $uriPath : $path;
 
     if (preg_match('#//+#', $pathForSlashNormalization)) {

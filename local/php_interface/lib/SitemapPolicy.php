@@ -51,8 +51,16 @@ final class SitemapPolicy
             return $fields;
         }
 
-        $url = isset($sites['s1']) && $sites['s1'] !== '' ? $sites['s1'] : ($fields['URL'] ?? '');
-        if (self::isExcluded((string)$url)) {
+        $indexUrl = (string)($fields['URL'] ?? '');
+        $siteUrl = isset($sites['s1']) && $sites['s1'] !== '' ? (string)$sites['s1'] : $indexUrl;
+        $isOnlineTrainingContent = false;
+        if (($fields['MODULE_ID'] ?? '') === 'iblock' && (int)($fields['PARAM2'] ?? 0) === 41 && str_starts_with($indexUrl, '=')) {
+            // Bitrix resolves the encoded iblock URL after BeforeIndex.
+            parse_str(substr($indexUrl, 1), $elementUrlFields);
+            $isOnlineTrainingContent = ($elementUrlFields['CODE'] ?? '') === 'online-traning-main';
+        }
+
+        if ($isOnlineTrainingContent || self::isExcluded($siteUrl)) {
             // The native Index API removes entries with empty TITLE and BODY.
             $fields['TITLE'] = '';
             $fields['BODY'] = '';
