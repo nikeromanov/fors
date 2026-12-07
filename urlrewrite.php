@@ -16,7 +16,7 @@ $arUrlRewrite=array (
     'PATH' => '/bitrix/services/ymarket/index.php',
     'SORT' => 100,
   ),
-  10 => 
+  20 => 
   array (
     'CONDITION' => '#^/instructors/#',
     'RULE' => '',
